@@ -1,0 +1,29 @@
+# LLaMA-Factory config: LoRA fine-tune Qwen2-VL-2B on the generated dataset.
+# Run from your LLaMA-Factory folder:  llamafactory-cli train /path/to/qwen2vl_lora_sft.yaml
+# This config produced the reported results (Qwen2-VL-2B, 1 x A100, about 28 min). Replace YOUR_ASURITE with your username.
+model_name_or_path: Qwen/Qwen2-VL-2B-Instruct
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+
+dataset: arm_train
+dataset_dir: /scratch/YOUR_ASURITE/mcp-mujoco-arm/data   # folder containing dataset_info.json
+template: qwen2_vl
+cutoff_len: 2048
+preprocessing_num_workers: 8
+
+output_dir: /scratch/YOUR_ASURITE/saves/qwen2vl-2b-arm-lora
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true

@@ -1,0 +1,13 @@
+# downloaded / generated
+mujoco_menagerie/
+.venv/
+__pycache__/
+*.pyc
+data/
+data_pour/
+logs/
+videos/
+saves/
+preds_*.jsonl
+*.mp4
+.DS_Store
